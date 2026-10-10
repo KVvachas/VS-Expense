@@ -1,0 +1,720 @@
+{
+	"info": {
+		"_postman_id": "b1a2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d",
+		"name": "VS Expense Manager API",
+		"description": "Complete REST API collection for VS Expense Manager - Universal Shared Living & Room Expense Management Platform. A product of VSFreedomSolutions. All rights reserved.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{jwt_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"item": [
+		{
+			"name": "1. Authentication",
+			"item": [
+				{
+					"name": "Admin Login",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var jsonData = pm.response.json();",
+									"if (jsonData.token) {",
+									"    pm.environment.set('jwt_token', jsonData.token);",
+									"    console.log('JWT Token saved successfully');",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"username\": \"admin\",\n  \"password\": \"Admin@123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"login"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Current Admin Profile",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/auth/me",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"me"
+							]
+						}
+					}
+				},
+				{
+					"name": "Change Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"currentPassword\": \"Admin@123\",\n  \"newPassword\": \"NewPassword@123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/change-password",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"auth",
+								"change-password"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Houses",
+			"item": [
+				{
+					"name": "List All Houses",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/houses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"houses"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create House",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Greenfield Heights Villa\",\n  \"address\": \"104 Park Avenue, Central District, Building A\",\n  \"description\": \"Spacious 2-storey house with good ventilation and parking\",\n  \"status\": \"ACTIVE\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/houses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"houses"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get House By ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/houses/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"houses",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get House Financial Summary",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/houses/1/financial-summary",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"houses",
+								"1",
+								"financial-summary"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Rooms",
+			"item": [
+				{
+					"name": "List All Rooms",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/rooms?houseId=1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"rooms"
+							],
+							"query": [
+								{
+									"key": "houseId",
+									"value": "1"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Room",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"houseId\": 1,\n  \"roomNumber\": \"Room 101\",\n  \"capacity\": 3,\n  \"description\": \"Ground floor master bedroom with balcony\",\n  \"status\": \"ACTIVE\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/rooms",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"rooms"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Room Financial Summary",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/rooms/1/financial-summary",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"rooms",
+								"1",
+								"financial-summary"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Members",
+			"item": [
+				{
+					"name": "List All Members",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/members?status=ACTIVE",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"members"
+							],
+							"query": [
+								{
+									"key": "status",
+									"value": "ACTIVE"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Create Member",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"fullName\": \"Vivek Nair\",\n  \"phone\": \"+91 94471 23456\",\n  \"email\": \"vivek.nair@gmail.com\",\n  \"roomId\": 1,\n  \"joiningDate\": \"2026-08-01\",\n  \"status\": \"ACTIVE\",\n  \"notes\": \"Software Engineer\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/members",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"members"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Member Financial Summary",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/members/1/financial-summary",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"members",
+								"1",
+								"financial-summary"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "5. Bills & Equal Allocation",
+			"item": [
+				{
+					"name": "Preview Allocation (Paise-Remainder Rule)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"KSEB Electricity Bill - Oct 2026\",\n  \"categoryId\": 1,\n  \"houseId\": 1,\n  \"totalAmount\": 3250.00,\n  \"billingMonth\": \"2026-10\",\n  \"billDate\": \"2026-10-05\",\n  \"dueDate\": \"2026-10-18\",\n  \"distributionMethod\": \"ROOM_WISE\",\n  \"selectedRoomIds\": [1, 2]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/bills/preview-allocation",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"bills",
+								"preview-allocation"
+							]
+						}
+					}
+				},
+				{
+					"name": "Create & Issue Bill",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"KSEB Electricity Bill - Oct 2026\",\n  \"categoryId\": 1,\n  \"houseId\": 1,\n  \"totalAmount\": 3250.00,\n  \"billingMonth\": \"2026-10\",\n  \"billDate\": \"2026-10-05\",\n  \"dueDate\": \"2026-10-18\",\n  \"distributionMethod\": \"ROOM_WISE\",\n  \"selectedRoomIds\": [1, 2]\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/bills",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"bills"
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Bill By ID",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/bills/1",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"bills",
+								"1"
+							]
+						}
+					}
+				},
+				{
+					"name": "Cancel Bill Safely",
+					"request": {
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/api/bills/1/cancel",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"bills",
+								"1",
+								"cancel"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "6. Payment Collection",
+			"item": [
+				{
+					"name": "Record Member Payment",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"billAllocationId\": 1,\n  \"amountPaid\": 650.00,\n  \"paymentDate\": \"2026-10-10\",\n  \"paymentMethod\": \"UPI\",\n  \"transactionReference\": \"UPI/GPAY/994821\",\n  \"notes\": \"Paid in full via GPay\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments"
+							]
+						}
+					}
+				},
+				{
+					"name": "Reverse Payment With Reason",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"reason\": \"Wrong allocation selected by mistake\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/payments/1/reverse",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"payments",
+								"1",
+								"reverse"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "7. Expenses",
+			"item": [
+				{
+					"name": "List All Expenses",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/expenses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"expenses"
+							]
+						}
+					}
+				},
+				{
+					"name": "Record General Expense",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Bathroom tap repair\",\n  \"categoryId\": 6,\n  \"houseId\": 1,\n  \"amount\": 750.00,\n  \"expenseDate\": \"2026-10-06\",\n  \"payeeVendor\": \"City Plumbing Works\",\n  \"paymentMethod\": \"CASH\",\n  \"isSharedBill\": false\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/expenses",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"expenses"
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "8. Dashboard Analytics",
+			"item": [
+				{
+					"name": "Get Dashboard Stats",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/dashboard/stats?month=2026-10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"dashboard",
+								"stats"
+							],
+							"query": [
+								{
+									"key": "month",
+									"value": "2026-10"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Monthly Charts",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/dashboard/charts?months=6",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"dashboard",
+								"charts"
+							],
+							"query": [
+								{
+									"key": "months",
+									"value": "6"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "9. Monthly Reports & Exports",
+			"item": [
+				{
+					"name": "Get Monthly Report Statement",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/reports/monthly?month=2026-10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"reports",
+								"monthly"
+							],
+							"query": [
+								{
+									"key": "month",
+									"value": "2026-10"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Export Report to Excel",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/reports/export/excel?month=2026-10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"reports",
+								"export",
+								"excel"
+							],
+							"query": [
+								{
+									"key": "month",
+									"value": "2026-10"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Export Report to PDF",
+					"request": {
+						"method": "GET",
+						"url": {
+							"raw": "{{base_url}}/api/reports/export/pdf?month=2026-10",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"reports",
+								"export",
+								"pdf"
+							],
+							"query": [
+								{
+									"key": "month",
+									"value": "2026-10"
+								}
+							]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "10. Development Seeds",
+			"item": [
+				{
+					"name": "Load Sample Demo Data",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/api/seed/sample-data",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"seed",
+								"sample-data"
+							]
+						}
+					}
+				},
+				{
+					"name": "Reset Database to Clean Admin State",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"url": {
+							"raw": "{{base_url}}/api/seed/reset",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"seed",
+								"reset"
+							]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080"
+		},
+		{
+			"key": "jwt_token",
+			"value": ""
+		}
+	]
+}
