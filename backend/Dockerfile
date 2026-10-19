@@ -1,5 +1,5 @@
 # Backend Dockerfile for VS Expense Manager (Spring Boot 3 + Java 21)
-FROM maven:3.9.6-eclipse-temurin-21-alpine AS build
+FROM maven:3.9.6-eclipse-temurin-25-alpine AS build
 WORKDIR /app
 
 # Copy pom.xml and source code
@@ -10,7 +10,7 @@ COPY src ./src
 RUN mvn clean package -DskipTests
 
 # Runtime stage
-FROM eclipse-temurin:21-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 WORKDIR /app
 
 # Add unprivileged user for security

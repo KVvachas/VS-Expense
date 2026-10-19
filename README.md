@@ -10,7 +10,7 @@
 **VS Expense Manager** is an enterprise-grade, universal, full-stack web application designed for managing shared residential properties, co-living spaces, apartments, and student hostels worldwide.
 
 - **Product Ownership:** VSFreedomSolutions
-- **Backend:** Java 21 LTS, Spring Boot 3.3.4 (Spring Data JPA, Spring Web, Spring Validation)
+- **Backend:** Java 25 LTS, Spring Boot 3.3.4 (Spring Data JPA, Spring Web, Spring Validation)
 - **Security:** Spring Security with BCrypt password hashing and stateless JWT bearer authentication
 - **Database:** PostgreSQL with Flyway database migrations (In-memory H2 dev profile supported)
 - **Documentation:** SpringDoc OpenAPI 3 / Swagger UI

@@ -540,7 +540,7 @@ const Settings = ({ onDataReset }) => {
         <div className="pt-4 border-t border-slate-800 text-xs text-slate-400 grid grid-cols-2 sm:grid-cols-4 gap-3">
           <div>
             <span className="text-slate-500">Backend:</span>
-            <p className="font-semibold text-slate-300">Java 21 / Spring Boot 3</p>
+            <p className="font-semibold text-slate-300">Java 25 / Spring Boot 3</p>
           </div>
           <div>
             <span className="text-slate-500">Database:</span>

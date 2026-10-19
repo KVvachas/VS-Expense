@@ -13,7 +13,7 @@ The system consists of three main components:
 | Component | Technology | Port |
 |-----------|-----------|------|
 | **Frontend** | React + Vite → Nginx | 80 / 443 |
-| **Backend API** | Spring Boot 3 + Java 21 | 8080 (internal) |
+| **Backend API** | Spring Boot 3 + Java 25 | 8080 (internal) |
 | **Database** | PostgreSQL 16 | 5432 (internal) |
 
 ---
